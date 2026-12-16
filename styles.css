@@ -197,6 +197,12 @@ h2 { margin: 0 0 24px; font-size: clamp(30px, 2.8vw, 42px); line-height: 1.42; l
 .cancel-policy { max-width: 620px; margin: 24px auto 0; padding: 18px 20px; background: #f4ecdd; color: #5e503a; text-align: left; }
 .cancel-policy h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
 .cancel-policy p { margin: 0; font-size: 12px; line-height: 1.8; }
+.booking-help { margin-bottom: 32px; }
+.booking-help h3 { margin: 0 0 8px; font-size: 0.875rem; }
+.booking-help p { font-size: 0.75rem; }
+.booking-help a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.booking-help p { text-wrap: pretty; }
+.booking-help .keep-phrase { display: inline-block; }
 .agreement { display: flex; max-width: 620px; margin: 25px auto 0; gap: 10px; font-size: 11px; cursor: pointer; }
 .agreement input { accent-color: var(--brass); }
 .completion { max-width: 620px; padding: 28px 20px; text-align: center; }

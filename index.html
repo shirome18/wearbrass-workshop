@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261014-fixed-video">
+  <link rel="stylesheet" href="styles.css?v=20261216-booking-help">
 </head>
 <body>
   <div class="preview-note">公開前の試作ページです。実際の予約は送信されません。</div>
@@ -181,7 +181,7 @@
             <dd>「いづみや」さん横の階段を上がった2階。ほうきが目印です。</dd>
           </div>
         </dl>
-        <p class="access-note">迷われた際は、お気軽にDMください。道順はInstagramのハイライトからもご確認いただけます。</p>
+        <p class="access-note">迷われた際は、お気軽にDMください。<br>アトリエまでの道順はInstagramハイライトからもご確認いただけます。</p>
       </div>
     </section>
 
@@ -198,6 +198,11 @@
         <li data-step-indicator="3"><span>3</span>確認</li>
         <li data-step-indicator="4"><span>4</span>完了</li>
       </ol>
+
+      <div class="cancel-policy booking-help">
+        <h3>キャンセル・日程変更について</h3>
+        <p>ご都合が悪くなった場合は、わかった時点で<a href="https://www.instagram.com/wearbrass/" target="_blank" rel="noopener">Instagram（@wearbrass）のDM</a><span class="keep-phrase">からご連絡ください。</span><br>お名前とご予約日時、変更をご希望の場合は<span class="keep-phrase">希望日をお知らせください。</span></p>
+      </div>
 
       <form id="booking-form" novalidate>
         <section class="form-step active" data-step="1">
@@ -230,13 +235,13 @@
                 <span class="calendar-day muted">5</span>
                 <div class="calendar-sessions">
                   <b class="calendar-session-day">6</b>
-                  <label class="calendar-day available"><input type="radio" name="date" value="12月6日（日）10:00開始（約2〜3時間）" data-seats="4"><span><small>10:00</small><em data-seat-label>残り4名</em></span></label>
-                  <label class="calendar-day available"><input type="radio" name="date" value="12月6日（日）13:30〜16:30" data-seats="4"><span><small>13:30</small><em data-seat-label>残り4名</em></span></label>
+                  <label class="calendar-day available"><input type="radio" name="date" value="12月6日（日）10:00開始（約2〜3時間）" data-seats="4" data-session-end="2026-12-06T23:59:59+09:00"><span><small>10:00</small><em data-seat-label>残り4名</em></span></label>
+                  <label class="calendar-day available"><input type="radio" name="date" value="12月6日（日）13:30〜16:30" data-seats="4" data-session-end="2026-12-06T23:59:59+09:00"><span><small>13:30</small><em data-seat-label>残り4名</em></span></label>
                 </div>
                 <div class="calendar-sessions">
                   <b class="calendar-session-day">7</b>
-                  <label class="calendar-day available"><input type="radio" name="date" value="12月7日（月）10:00開始（約2〜3時間）" data-seats="4"><span><small>10:00</small><em data-seat-label>残り4名</em></span></label>
-                  <label class="calendar-day available"><input type="radio" name="date" value="12月7日（月）13:30〜16:30" data-seats="4"><span><small>13:30</small><em data-seat-label>残り4名</em></span></label>
+                  <label class="calendar-day available"><input type="radio" name="date" value="12月7日（月）10:00開始（約2〜3時間）" data-seats="4" data-session-end="2026-12-07T23:59:59+09:00"><span><small>10:00</small><em data-seat-label>残り4名</em></span></label>
+                  <label class="calendar-day available"><input type="radio" name="date" value="12月7日（月）13:30〜16:30" data-seats="4" data-session-end="2026-12-07T23:59:59+09:00"><span><small>13:30</small><em data-seat-label>残り4名</em></span></label>
                 </div>
                 <span class="calendar-day muted">8</span>
                 <span class="calendar-day muted">9</span>
@@ -254,7 +259,7 @@
                 <span class="calendar-day muted">21</span>
                 <span class="calendar-day muted">22</span>
                 <span class="calendar-day muted">23</span>
-                <label class="calendar-day available"><input type="radio" name="date" value="12月24日（木）10:00開始（約2〜3時間）" data-seats="4" required><span><b>24</b><small>10:00</small><em data-seat-label>残り4名</em></span></label>
+                <label class="calendar-day available"><input type="radio" name="date" value="12月24日（木）10:00開始（約2〜3時間）" data-seats="4" data-session-end="2026-12-24T23:59:59+09:00" required><span><b>24</b><small>10:00</small><em data-seat-label>残り4名</em></span></label>
                 <span class="calendar-day muted">25</span>
                 <span class="calendar-day muted">26</span>
                 <span class="calendar-day muted">27</span>
@@ -288,7 +293,7 @@
                 <span class="calendar-day muted">11</span>
                 <span class="calendar-day muted">12</span>
                 <span class="calendar-day muted">13</span>
-                <label class="calendar-day available"><input type="radio" name="date" value="1月14日（木）10:00開始（約2〜3時間）" data-seats="4"><span><b>14</b><small>10:00</small><em data-seat-label>残り4名</em></span></label>
+                <label class="calendar-day available"><input type="radio" name="date" value="1月14日（木）10:00開始（約2〜3時間）" data-seats="4" data-session-end="2027-01-14T23:59:59+09:00"><span><b>14</b><small>10:00</small><em data-seat-label>残り4名</em></span></label>
                 <span class="calendar-day muted">15</span>
                 <span class="calendar-day muted">16</span>
                 <span class="calendar-day muted">17</span>
@@ -461,6 +466,6 @@
   </main>
 
   <footer><a class="brand" href="#top">WEAR<span>*</span>brass</a><p>Handmade brass accessories · Tokyo</p></footer>
-  <script src="script.js?v=20261014-covers"></script>
+  <script src="script.js?v=20261216-ended"></script>
 </body>
 </html>

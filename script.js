@@ -109,23 +109,32 @@ function remainingSeatsText(dateValue, people = 0) {
   return `残り${seats}名`;
 }
 
+function hasSessionEnded(dateValue, now = Date.now()) {
+  const option = [...document.querySelectorAll('[name="date"]')].find((date) => date.value === dateValue);
+  const end = Date.parse(option?.dataset.sessionEnd || '');
+  return Number.isFinite(end) && now > end;
+}
+
 function updateSeatLabels() {
   document.querySelectorAll('[name="date"]').forEach((date) => {
     const seats = seatCounts.get(date.value) || 0;
     const label = date.closest('.available');
     const seatLabel = label?.querySelector('[data-seat-label]');
-    if (seatLabel) seatLabel.textContent = `残り${seats}名`;
-    label?.classList.toggle('full', seats <= 0);
-    date.disabled = !seatsReady || seats <= 0;
+    const ended = hasSessionEnded(date.value);
+    if (seatLabel) seatLabel.textContent = ended ? '開催終了' : `残り${seats}名`;
+    label?.classList.toggle('full', ended || seats <= 0);
+    date.disabled = ended || !seatsReady || seats <= 0;
+    if (ended) date.checked = false;
   });
   document.querySelectorAll('[data-status-date]').forEach((button) => {
     const dateValue = button.dataset.statusDate;
     const seats = seatCounts.get(dateValue) || 0;
     const seatLabel = button.querySelector('[data-status-seat]');
-    if (seatLabel) seatLabel.textContent = `残り${seats}名`;
-    button.classList.toggle('full', seats <= 0);
+    const ended = hasSessionEnded(dateValue);
+    if (seatLabel) seatLabel.textContent = ended ? '開催終了' : `残り${seats}名`;
+    button.classList.toggle('full', ended || seats <= 0);
     button.classList.toggle('active', rawFormValue('date') === dateValue);
-    button.disabled = !seatsReady || seats <= 0;
+    button.disabled = ended || !seatsReady || seats <= 0;
   });
 }
 
